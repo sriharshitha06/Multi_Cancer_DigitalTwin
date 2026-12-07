@@ -1,0 +1,41 @@
+# Web framework & API
+fastapi>=0.115.0,<1.0.0
+uvicorn[standard]>=0.32.0
+python-multipart>=0.0.12
+pydantic>=2.9.0
+pydantic-settings>=2.6.0
+python-dotenv>=1.0.1
+
+# Database & Migrations
+SQLAlchemy>=2.0.35
+alembic>=1.13.3
+psycopg[binary]>=3.2.0
+
+# Document processing & OCR
+pypdf>=5.0.0
+pymupdf>=1.24.10
+pillow>=10.4.0
+easyocr>=1.7.1
+opencv-python-headless>=4.10.0
+
+# AI / ML / NLP / Explainability
+numpy>=1.26.4,<2.3.0
+pandas>=2.2.2
+scipy>=1.13.1
+scikit-learn>=1.5.2
+xgboost>=2.1.1
+shap>=0.46.0
+torch>=2.4.0
+transformers>=4.45.0
+sentence-transformers>=3.1.0
+
+# RAG / LangChain / Vector Store
+langchain>=0.3.7
+langchain-core>=0.3.15
+langchain-community>=0.3.5
+langchain-text-splitters>=0.3.2
+faiss-cpu>=1.9.0
+
+# Testing & HTTP client
+pytest>=8.3.3
+httpx>=0.27.2
