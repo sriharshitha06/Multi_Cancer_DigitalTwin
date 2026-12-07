@@ -1,0 +1,140 @@
+[
+  {
+    "patient_id": "SYN-BR-001",
+    "event_type": "treatment_or_consultation",
+    "date": "2025-03-01",
+    "description": "Surgery recorded (illustrative)"
+  },
+  {
+    "patient_id": "SYN-BR-001",
+    "event_type": "treatment_or_consultation",
+    "date": "2025-04-01",
+    "description": "Adjuvant treatment plan recorded (illustrative)"
+  },
+  {
+    "patient_id": "SYN-BR-001",
+    "event_type": "follow_up",
+    "date": "2025-06-01",
+    "description": "Follow-up visit recorded; no clinical conclusion encoded"
+  },
+  {
+    "patient_id": "SYN-BR-001",
+    "event_type": "follow_up",
+    "date": "2025-09-01",
+    "description": "Follow-up visit recorded; imaging review pending (illustrative)"
+  },
+  {
+    "patient_id": "SYN-BR-002",
+    "event_type": "treatment_or_consultation",
+    "date": "2025-05-25",
+    "description": "Treatment planning consultation recorded (illustrative)"
+  },
+  {
+    "patient_id": "SYN-BR-002",
+    "event_type": "follow_up",
+    "date": "2025-07-01",
+    "description": "Follow-up visit recorded; treatment tolerance review pending (illustrative)"
+  },
+  {
+    "patient_id": "SYN-LU-001",
+    "event_type": "treatment_or_consultation",
+    "date": "2025-02-10",
+    "description": "Multidisciplinary treatment discussion recorded (illustrative)"
+  },
+  {
+    "patient_id": "SYN-LU-001",
+    "event_type": "follow_up",
+    "date": "2025-04-10",
+    "description": "Follow-up visit recorded; response assessment not encoded"
+  },
+  {
+    "patient_id": "SYN-LU-002",
+    "event_type": "treatment_or_consultation",
+    "date": "2025-04-20",
+    "description": "Treatment planning consultation recorded (illustrative)"
+  },
+  {
+    "patient_id": "SYN-LU-002",
+    "event_type": "follow_up",
+    "date": "2025-06-20",
+    "description": "Follow-up visit recorded; additional clinical details not encoded"
+  },
+  {
+    "patient_id": "SYN-OR-001",
+    "event_type": "treatment_or_consultation",
+    "date": "2025-04-05",
+    "description": "Surgical oncology consultation recorded (illustrative)"
+  },
+  {
+    "patient_id": "SYN-OR-001",
+    "event_type": "follow_up",
+    "date": "2025-06-05",
+    "description": "Follow-up visit recorded; pathology review pending (illustrative)"
+  },
+  {
+    "patient_id": "SYN-OR-002",
+    "event_type": "treatment_or_consultation",
+    "date": "2025-07-02",
+    "description": "Treatment planning consultation recorded (illustrative)"
+  },
+  {
+    "patient_id": "SYN-OR-002",
+    "event_type": "follow_up",
+    "date": "2025-09-02",
+    "description": "Follow-up visit recorded; no outcome conclusion encoded"
+  },
+  {
+    "patient_id": "SYN-CE-001",
+    "event_type": "treatment_or_consultation",
+    "date": "2025-03-20",
+    "description": "Gynecologic oncology consultation recorded (illustrative)"
+  },
+  {
+    "patient_id": "SYN-CE-001",
+    "event_type": "follow_up",
+    "date": "2025-05-20",
+    "description": "Follow-up visit recorded; further evaluation pending (illustrative)"
+  },
+  {
+    "patient_id": "SYN-CE-002",
+    "event_type": "treatment_or_consultation",
+    "date": "2025-06-05",
+    "description": "Treatment planning consultation recorded (illustrative)"
+  },
+  {
+    "patient_id": "SYN-CE-002",
+    "event_type": "follow_up",
+    "date": "2025-08-05",
+    "description": "Follow-up visit recorded; response not encoded"
+  },
+  {
+    "patient_id": "SYN-CO-001",
+    "event_type": "treatment_or_consultation",
+    "date": "2025-02-18",
+    "description": "Colorectal surgery consultation recorded (illustrative)"
+  },
+  {
+    "patient_id": "SYN-CO-001",
+    "event_type": "treatment_or_consultation",
+    "date": "2025-03-18",
+    "description": "Adjuvant treatment discussion recorded (illustrative)"
+  },
+  {
+    "patient_id": "SYN-CO-001",
+    "event_type": "follow_up",
+    "date": "2025-06-18",
+    "description": "Follow-up visit recorded; surveillance plan not encoded"
+  },
+  {
+    "patient_id": "SYN-CO-002",
+    "event_type": "treatment_or_consultation",
+    "date": "2025-05-12",
+    "description": "Treatment planning consultation recorded (illustrative)"
+  },
+  {
+    "patient_id": "SYN-CO-002",
+    "event_type": "follow_up",
+    "date": "2025-07-12",
+    "description": "Follow-up visit recorded; no outcome conclusion encoded"
+  }
+]

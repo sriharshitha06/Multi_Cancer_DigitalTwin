@@ -1,0 +1,559 @@
+{
+  "dataset_name": "Synthetic Multi-Cancer Digital Twin Demo",
+  "synthetic_only": true,
+  "patients": [
+    {
+      "patient_id": "SYN-BR-001",
+      "cancer_type": "Breast",
+      "age": 54,
+      "sex": "Female",
+      "diagnosis_date": "2025-02-14",
+      "stage": "IIA (illustrative)",
+      "site": "Left breast",
+      "histology": "Invasive ductal carcinoma (fictional case)",
+      "biomarkers": {
+        "ER": "Positive (illustrative)",
+        "PR": "Positive (illustrative)",
+        "HER2": "Negative (illustrative)",
+        "Ki67": "18% (illustrative)"
+      },
+      "symptoms": [
+        "Palpable breast lump (reported)"
+      ],
+      "history": [
+        "No prior cancer recorded in this synthetic profile"
+      ],
+      "labs": [
+        {
+          "date": "2025-02-10",
+          "test": "Hemoglobin",
+          "value": 12.4,
+          "unit": "g/dL",
+          "reference": "Illustrative reference interval 12.0–15.5"
+        },
+        {
+          "date": "2025-02-10",
+          "test": "WBC",
+          "value": 6.8,
+          "unit": "10^9/L",
+          "reference": "Illustrative reference interval 4.0–11.0"
+        }
+      ],
+      "treatments": [
+        {
+          "date": "2025-03-01",
+          "event": "Surgery recorded (illustrative)"
+        },
+        {
+          "date": "2025-04-01",
+          "event": "Adjuvant treatment plan recorded (illustrative)"
+        }
+      ],
+      "followups": [
+        {
+          "date": "2025-06-01",
+          "status": "Follow-up visit recorded; no clinical conclusion encoded"
+        },
+        {
+          "date": "2025-09-01",
+          "status": "Follow-up visit recorded; imaging review pending (illustrative)"
+        }
+      ],
+      "wearable_summary": {
+        "source": "Simulated wearable stream",
+        "sampling": "hourly sample values for demonstration",
+        "note": "Not measured from a real person"
+      }
+    },
+    {
+      "patient_id": "SYN-BR-002",
+      "cancer_type": "Breast",
+      "age": 47,
+      "sex": "Female",
+      "diagnosis_date": "2025-05-09",
+      "stage": "I (illustrative)",
+      "site": "Right breast",
+      "histology": "Invasive carcinoma, not otherwise specified (fictional case)",
+      "biomarkers": {
+        "ER": "Negative (illustrative)",
+        "PR": "Negative (illustrative)",
+        "HER2": "Positive (illustrative)",
+        "Ki67": "35% (illustrative)"
+      },
+      "symptoms": [
+        "Breast discomfort (reported)"
+      ],
+      "history": [
+        "Family history field: not provided"
+      ],
+      "labs": [
+        {
+          "date": "2025-05-06",
+          "test": "Hemoglobin",
+          "value": 11.8,
+          "unit": "g/dL",
+          "reference": "Illustrative reference interval 12.0–15.5"
+        },
+        {
+          "date": "2025-05-06",
+          "test": "Platelets",
+          "value": 265,
+          "unit": "10^9/L",
+          "reference": "Illustrative reference interval 150–400"
+        }
+      ],
+      "treatments": [
+        {
+          "date": "2025-05-25",
+          "event": "Treatment planning consultation recorded (illustrative)"
+        }
+      ],
+      "followups": [
+        {
+          "date": "2025-07-01",
+          "status": "Follow-up visit recorded; treatment tolerance review pending (illustrative)"
+        }
+      ],
+      "wearable_summary": {
+        "source": "Simulated wearable stream",
+        "sampling": "hourly sample values for demonstration",
+        "note": "Not measured from a real person"
+      }
+    },
+    {
+      "patient_id": "SYN-LU-001",
+      "cancer_type": "Lung",
+      "age": 63,
+      "sex": "Male",
+      "diagnosis_date": "2025-01-20",
+      "stage": "III (illustrative)",
+      "site": "Right upper lobe",
+      "histology": "Non-small cell lung carcinoma, adenocarcinoma pattern (fictional case)",
+      "biomarkers": {
+        "EGFR": "Not tested in this example",
+        "ALK": "Not tested in this example",
+        "PD-L1": "Not provided"
+      },
+      "symptoms": [
+        "Persistent cough (reported)",
+        "Shortness of breath (reported)"
+      ],
+      "history": [
+        "Former smoker (fictional history)"
+      ],
+      "labs": [
+        {
+          "date": "2025-01-16",
+          "test": "Hemoglobin",
+          "value": 13.1,
+          "unit": "g/dL",
+          "reference": "Illustrative reference interval 13.5–17.5"
+        },
+        {
+          "date": "2025-01-16",
+          "test": "WBC",
+          "value": 8.2,
+          "unit": "10^9/L",
+          "reference": "Illustrative reference interval 4.0–11.0"
+        }
+      ],
+      "treatments": [
+        {
+          "date": "2025-02-10",
+          "event": "Multidisciplinary treatment discussion recorded (illustrative)"
+        }
+      ],
+      "followups": [
+        {
+          "date": "2025-04-10",
+          "status": "Follow-up visit recorded; response assessment not encoded"
+        }
+      ],
+      "wearable_summary": {
+        "source": "Simulated wearable stream",
+        "sampling": "hourly sample values for demonstration",
+        "note": "Not measured from a real person"
+      }
+    },
+    {
+      "patient_id": "SYN-LU-002",
+      "cancer_type": "Lung",
+      "age": 58,
+      "sex": "Female",
+      "diagnosis_date": "2025-04-03",
+      "stage": "II (illustrative)",
+      "site": "Left lower lobe",
+      "histology": "Non-small cell lung carcinoma, squamous pattern (fictional case)",
+      "biomarkers": {
+        "EGFR": "Not tested in this example",
+        "ALK": "Not tested in this example",
+        "PD-L1": "Not provided"
+      },
+      "symptoms": [
+        "Chest discomfort (reported)"
+      ],
+      "history": [
+        "Smoking history: not provided"
+      ],
+      "labs": [
+        {
+          "date": "2025-03-29",
+          "test": "Hemoglobin",
+          "value": 12.0,
+          "unit": "g/dL",
+          "reference": "Illustrative reference interval 12.0–15.5"
+        },
+        {
+          "date": "2025-03-29",
+          "test": "Platelets",
+          "value": 310,
+          "unit": "10^9/L",
+          "reference": "Illustrative reference interval 150–400"
+        }
+      ],
+      "treatments": [
+        {
+          "date": "2025-04-20",
+          "event": "Treatment planning consultation recorded (illustrative)"
+        }
+      ],
+      "followups": [
+        {
+          "date": "2025-06-20",
+          "status": "Follow-up visit recorded; additional clinical details not encoded"
+        }
+      ],
+      "wearable_summary": {
+        "source": "Simulated wearable stream",
+        "sampling": "hourly sample values for demonstration",
+        "note": "Not measured from a real person"
+      }
+    },
+    {
+      "patient_id": "SYN-OR-001",
+      "cancer_type": "Oral",
+      "age": 51,
+      "sex": "Male",
+      "diagnosis_date": "2025-03-12",
+      "stage": "II (illustrative)",
+      "site": "Lateral border of tongue",
+      "histology": "Squamous cell carcinoma (fictional case)",
+      "biomarkers": {
+        "p16": "Not provided",
+        "HPV": "Not tested in this example"
+      },
+      "symptoms": [
+        "Persistent oral ulcer (reported)",
+        "Pain while swallowing (reported)"
+      ],
+      "history": [
+        "Tobacco exposure field: not provided"
+      ],
+      "labs": [
+        {
+          "date": "2025-03-08",
+          "test": "Hemoglobin",
+          "value": 13.8,
+          "unit": "g/dL",
+          "reference": "Illustrative reference interval 13.5–17.5"
+        },
+        {
+          "date": "2025-03-08",
+          "test": "WBC",
+          "value": 7.1,
+          "unit": "10^9/L",
+          "reference": "Illustrative reference interval 4.0–11.0"
+        }
+      ],
+      "treatments": [
+        {
+          "date": "2025-04-05",
+          "event": "Surgical oncology consultation recorded (illustrative)"
+        }
+      ],
+      "followups": [
+        {
+          "date": "2025-06-05",
+          "status": "Follow-up visit recorded; pathology review pending (illustrative)"
+        }
+      ],
+      "wearable_summary": {
+        "source": "Simulated wearable stream",
+        "sampling": "hourly sample values for demonstration",
+        "note": "Not measured from a real person"
+      }
+    },
+    {
+      "patient_id": "SYN-OR-002",
+      "cancer_type": "Oral",
+      "age": 59,
+      "sex": "Female",
+      "diagnosis_date": "2025-06-18",
+      "stage": "I (illustrative)",
+      "site": "Buccal mucosa",
+      "histology": "Squamous cell carcinoma (fictional case)",
+      "biomarkers": {
+        "p16": "Not provided",
+        "HPV": "Not tested in this example"
+      },
+      "symptoms": [
+        "Non-healing cheek lesion (reported)"
+      ],
+      "history": [
+        "Alcohol/tobacco history: not provided"
+      ],
+      "labs": [
+        {
+          "date": "2025-06-14",
+          "test": "Hemoglobin",
+          "value": 11.6,
+          "unit": "g/dL",
+          "reference": "Illustrative reference interval 12.0–15.5"
+        },
+        {
+          "date": "2025-06-14",
+          "test": "Platelets",
+          "value": 288,
+          "unit": "10^9/L",
+          "reference": "Illustrative reference interval 150–400"
+        }
+      ],
+      "treatments": [
+        {
+          "date": "2025-07-02",
+          "event": "Treatment planning consultation recorded (illustrative)"
+        }
+      ],
+      "followups": [
+        {
+          "date": "2025-09-02",
+          "status": "Follow-up visit recorded; no outcome conclusion encoded"
+        }
+      ],
+      "wearable_summary": {
+        "source": "Simulated wearable stream",
+        "sampling": "hourly sample values for demonstration",
+        "note": "Not measured from a real person"
+      }
+    },
+    {
+      "patient_id": "SYN-CE-001",
+      "cancer_type": "Cervical",
+      "age": 42,
+      "sex": "Female",
+      "diagnosis_date": "2025-02-27",
+      "stage": "IB2 (illustrative)",
+      "site": "Cervix",
+      "histology": "Squamous cell carcinoma (fictional case)",
+      "biomarkers": {
+        "HPV": "High-risk HPV detected (illustrative)",
+        "p16": "Positive (illustrative)"
+      },
+      "symptoms": [
+        "Abnormal bleeding (reported)"
+      ],
+      "history": [
+        "Screening history: not provided"
+      ],
+      "labs": [
+        {
+          "date": "2025-02-22",
+          "test": "Hemoglobin",
+          "value": 10.9,
+          "unit": "g/dL",
+          "reference": "Illustrative reference interval 12.0–15.5"
+        },
+        {
+          "date": "2025-02-22",
+          "test": "WBC",
+          "value": 6.2,
+          "unit": "10^9/L",
+          "reference": "Illustrative reference interval 4.0–11.0"
+        }
+      ],
+      "treatments": [
+        {
+          "date": "2025-03-20",
+          "event": "Gynecologic oncology consultation recorded (illustrative)"
+        }
+      ],
+      "followups": [
+        {
+          "date": "2025-05-20",
+          "status": "Follow-up visit recorded; further evaluation pending (illustrative)"
+        }
+      ],
+      "wearable_summary": {
+        "source": "Simulated wearable stream",
+        "sampling": "hourly sample values for demonstration",
+        "note": "Not measured from a real person"
+      }
+    },
+    {
+      "patient_id": "SYN-CE-002",
+      "cancer_type": "Cervical",
+      "age": 36,
+      "sex": "Female",
+      "diagnosis_date": "2025-05-21",
+      "stage": "IIA (illustrative)",
+      "site": "Cervix",
+      "histology": "Adenocarcinoma (fictional case)",
+      "biomarkers": {
+        "HPV": "Not provided",
+        "p16": "Not tested in this example"
+      },
+      "symptoms": [
+        "Pelvic discomfort (reported)"
+      ],
+      "history": [
+        "Obstetric history: not provided"
+      ],
+      "labs": [
+        {
+          "date": "2025-05-17",
+          "test": "Hemoglobin",
+          "value": 11.3,
+          "unit": "g/dL",
+          "reference": "Illustrative reference interval 12.0–15.5"
+        },
+        {
+          "date": "2025-05-17",
+          "test": "Platelets",
+          "value": 240,
+          "unit": "10^9/L",
+          "reference": "Illustrative reference interval 150–400"
+        }
+      ],
+      "treatments": [
+        {
+          "date": "2025-06-05",
+          "event": "Treatment planning consultation recorded (illustrative)"
+        }
+      ],
+      "followups": [
+        {
+          "date": "2025-08-05",
+          "status": "Follow-up visit recorded; response not encoded"
+        }
+      ],
+      "wearable_summary": {
+        "source": "Simulated wearable stream",
+        "sampling": "hourly sample values for demonstration",
+        "note": "Not measured from a real person"
+      }
+    },
+    {
+      "patient_id": "SYN-CO-001",
+      "cancer_type": "Colon",
+      "age": 66,
+      "sex": "Male",
+      "diagnosis_date": "2025-01-30",
+      "stage": "III (illustrative)",
+      "site": "Ascending colon",
+      "histology": "Adenocarcinoma (fictional case)",
+      "biomarkers": {
+        "MMR": "Not tested in this example",
+        "MSI": "Not provided",
+        "KRAS": "Not tested in this example"
+      },
+      "symptoms": [
+        "Change in bowel habits (reported)",
+        "Abdominal discomfort (reported)"
+      ],
+      "history": [
+        "Family history: not provided"
+      ],
+      "labs": [
+        {
+          "date": "2025-01-25",
+          "test": "Hemoglobin",
+          "value": 10.7,
+          "unit": "g/dL",
+          "reference": "Illustrative reference interval 13.5–17.5"
+        },
+        {
+          "date": "2025-01-25",
+          "test": "CEA",
+          "value": 4.2,
+          "unit": "ng/mL",
+          "reference": "Illustrative example value; interpret with clinical context"
+        }
+      ],
+      "treatments": [
+        {
+          "date": "2025-02-18",
+          "event": "Colorectal surgery consultation recorded (illustrative)"
+        },
+        {
+          "date": "2025-03-18",
+          "event": "Adjuvant treatment discussion recorded (illustrative)"
+        }
+      ],
+      "followups": [
+        {
+          "date": "2025-06-18",
+          "status": "Follow-up visit recorded; surveillance plan not encoded"
+        }
+      ],
+      "wearable_summary": {
+        "source": "Simulated wearable stream",
+        "sampling": "hourly sample values for demonstration",
+        "note": "Not measured from a real person"
+      }
+    },
+    {
+      "patient_id": "SYN-CO-002",
+      "cancer_type": "Colon",
+      "age": 60,
+      "sex": "Female",
+      "diagnosis_date": "2025-04-24",
+      "stage": "II (illustrative)",
+      "site": "Sigmoid colon",
+      "histology": "Adenocarcinoma (fictional case)",
+      "biomarkers": {
+        "MMR": "Intact (illustrative)",
+        "MSI": "Not detected in this example",
+        "KRAS": "Not tested in this example"
+      },
+      "symptoms": [
+        "Fatigue (reported)"
+      ],
+      "history": [
+        "Family history: not provided"
+      ],
+      "labs": [
+        {
+          "date": "2025-04-19",
+          "test": "Hemoglobin",
+          "value": 11.2,
+          "unit": "g/dL",
+          "reference": "Illustrative reference interval 12.0–15.5"
+        },
+        {
+          "date": "2025-04-19",
+          "test": "CEA",
+          "value": 2.8,
+          "unit": "ng/mL",
+          "reference": "Illustrative example value; interpret with clinical context"
+        }
+      ],
+      "treatments": [
+        {
+          "date": "2025-05-12",
+          "event": "Treatment planning consultation recorded (illustrative)"
+        }
+      ],
+      "followups": [
+        {
+          "date": "2025-07-12",
+          "status": "Follow-up visit recorded; no outcome conclusion encoded"
+        }
+      ],
+      "wearable_summary": {
+        "source": "Simulated wearable stream",
+        "sampling": "hourly sample values for demonstration",
+        "note": "Not measured from a real person"
+      }
+    }
+  ]
+}
