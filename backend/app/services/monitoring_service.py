@@ -84,6 +84,8 @@ def run_anomaly_detection_for_patient(
     result = detect_wearable_anomalies(payload)
 
     target_pid = validate_patient_id(patient_id) if patient_id else None
+    if target_pid:
+        get_patient_or_404(db, target_pid)
     stored = 0
     for item in result["anomalies"]:
         if target_pid and item["patient_id"] != target_pid:

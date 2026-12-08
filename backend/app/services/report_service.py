@@ -62,7 +62,11 @@ async def upload_patient_report(
     dest_path = resolve_safe_path(patient_dir, unique_name)
     dest_path.write_bytes(content)
 
-    rel_path = dest_path.relative_to(settings.project_root).as_posix()
+    rel_path = (
+        dest_path.relative_to(settings.project_root).as_posix()
+        if dest_path.is_relative_to(settings.project_root)
+        else dest_path.as_posix()
+    )
     report = MedicalReport(
         patient_id=pid,
         report_type=report_type.strip().lower() or "other",

@@ -41,7 +41,9 @@ Multi_Cancer_DigitalTwin/
 │   └── patient_dataset/         # 10 synthetic patients, 30 PDFs, 70 wearable rows
 ├── backend/
 │   ├── alembic.ini              # Alembic migration config
+│   ├── migrations/              # Alembic migration scripts & versions/
 │   ├── requirements.txt         # Python dependencies
+│   ├── tests/                   # Backend unit tests (pytest)
 │   ├── uploads/                 # Uploaded medical reports
 │   └── app/
 │       ├── api/                 # FastAPI routers
@@ -63,7 +65,121 @@ Multi_Cancer_DigitalTwin/
 │       ├── services/            # Typed API client
 │       └── types/               # TypeScript interfaces
 ├── models/                      # Saved ML artifacts & FAISS vector store
-└── scripts/
-    ├── import_patients.py       # CLI: initialize DB & import synthetic patients/events
-    ├── import_wearable_data.py  # CLI: import simulated wearable CSV readings
-    └── ingest_knowledge_base.py # CLI: build FAISS vector store from Cancer_KB.pdf
+├── scripts/
+│   ├── import_patients.py       # CLI: initialize DB & import synthetic patients/events
+│   ├── import_wearable_data.py  # CLI: import simulated wearable CSV readings
+│   └── ingest_knowledge_base.py # CLI: build FAISS vector store from Cancer_KB.pdf
+└── tests/                       # End-to-end API integration tests (pytest)
+```
+
+---
+
+## Windows Setup & Execution
+
+### Prerequisites
+
+- **Python 3.12** (recommended for PyTorch, EasyOCR, FAISS, XGBoost, and SHAP wheel compatibility)
+- **Node.js 20+** and **npm**
+- **Git** (if cloning behind a corporate/TLS proxy where `schannel` fails, use `git -c http.sslBackend=openssl clone ...`)
+
+### 0. Clone the Repository
+
+```powershell
+git clone https://github.com/sriharshitha06/Multi_Cancer_DigitalTwin.git
+cd Multi_Cancer_DigitalTwin
+
+# If schannel rejects the certificate chain behind a proxy:
+git -c http.sslBackend=openssl clone https://github.com/sriharshitha06/Multi_Cancer_DigitalTwin.git
+```
+
+### 1. Backend Setup (`backend\.venv`)
+
+From the project root in PowerShell:
+
+```powershell
+py -3.12 -m venv backend\.venv
+backend\.venv\Scripts\python.exe -m pip install --upgrade pip
+backend\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
+```
+
+Verify core Python imports:
+
+```powershell
+backend\.venv\Scripts\python.exe -c "import sys; sys.path.insert(0, 'backend'); import numpy, pandas, scipy, sklearn, xgboost, shap, torch, transformers, sentence_transformers, easyocr, cv2, fitz, pypdf, faiss, langchain, fastapi, sqlalchemy, alembic, app.main; print('IMPORTS_OK')"
+```
+
+Optionally copy `.env.example` to `.env` if you want to configure PostgreSQL, OpenAI, or Ollama (`LLM_PROVIDER=none` runs locally in evidence-grounded mode by default). Note that if `.env` sets a relative SQLite path, run commands from the project root so `sqlite:///./backend/multi_cancer_dt.db` resolves consistently.
+
+### 2. Database Migration & Initial Data Ingestion
+
+Apply Alembic database migrations:
+
+```powershell
+Push-Location backend
+.\.venv\Scripts\alembic.exe upgrade head
+# (When modifying ORM models later, generate a new migration with:)
+# .\.venv\Scripts\alembic.exe revision --autogenerate -m "describe_change"
+Pop-Location
+```
+
+Populate the 10 synthetic patients, 30 PDF report links, 70 simulated wearable rows, and the FAISS vector store from `Data/Knowledge_base/Cancer_KB.pdf`:
+
+```powershell
+# Set HF_HUB_DISABLE_XET=1 if HuggingFace Xet Hub encounters TLS/proxy errors
+$env:HF_HUB_DISABLE_XET = "1"
+backend\.venv\Scripts\python.exe scripts\import_patients.py
+backend\.venv\Scripts\python.exe scripts\import_wearable_data.py
+backend\.venv\Scripts\python.exe scripts\ingest_knowledge_base.py
+```
+
+(Optional) Verify EasyOCR + BioBERT (`dmis-lab/biobert-base-cased-v1.2`) on a bundled PDF:
+
+```powershell
+$env:HF_HUB_DISABLE_XET = "1"
+backend\.venv\Scripts\python.exe -c "import sys; sys.path.insert(0, 'backend'); from pathlib import Path; from app.ocr.easyocr_engine import run_easyocr; from app.ocr.biobert_extractor import process_with_biobert; ocr = run_easyocr(Path('Data/patient_dataset/reports/SYN-BR-001/SYN-BR-001_biopsy_report.pdf')); bio = process_with_biobert(ocr['extracted_text']); print(ocr['status'], bio['status'], bio['entities'])"
+```
+
+### 3. Frontend Setup
+
+```powershell
+Push-Location frontend
+npm install
+Pop-Location
+```
+
+### 4. Run Backend & Frontend Locally
+
+Start the FastAPI backend (Terminal 1):
+
+```powershell
+$env:HF_HUB_DISABLE_XET = "1"
+Push-Location backend
+.\.venv\Scripts\uvicorn.exe app.main:app --host 127.0.0.1 --port 8000
+# Add --reload for hot-reload during development
+```
+
+Start the React + Vite frontend (Terminal 2):
+
+```powershell
+Push-Location frontend
+npm run dev -- --host 127.0.0.1 --port 5173
+```
+
+Open **http://127.0.0.1:5173/** in your browser (Vite proxies `/api/*` requests to `http://127.0.0.1:8000`). Swagger API docs are available at **http://127.0.0.1:8000/docs**, and health check is at **http://127.0.0.1:8000/api/health**.
+
+### 5. Running Tests & Production Frontend Build
+
+Run both the backend unit tests (`backend/tests/`) and API integration tests (`tests/`):
+
+```powershell
+backend\.venv\Scripts\pytest.exe backend\tests tests -v
+```
+
+Run the TypeScript check and Vite production bundle:
+
+```powershell
+Push-Location frontend
+npx tsc --noEmit
+npm run build
+Pop-Location
+```
