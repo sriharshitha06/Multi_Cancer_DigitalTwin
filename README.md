@@ -87,13 +87,9 @@ Multi_Cancer_DigitalTwin/
 ```powershell
 git clone https://github.com/sriharshitha06/Multi_Cancer_DigitalTwin.git
 cd Multi_Cancer_DigitalTwin
-```
 
-If Git reports a certificate-chain error behind a proxy, retry the clone with OpenSSL:
-
-```powershell
+# If schannel rejects the certificate chain behind a proxy:
 git -c http.sslBackend=openssl clone https://github.com/sriharshitha06/Multi_Cancer_DigitalTwin.git
-cd Multi_Cancer_DigitalTwin
 ```
 
 ### 1. Backend Setup (`backend\.venv`)
@@ -112,13 +108,7 @@ Verify core Python imports:
 backend\.venv\Scripts\python.exe -c "import sys; sys.path.insert(0, 'backend'); import numpy, pandas, scipy, sklearn, xgboost, shap, torch, transformers, sentence_transformers, easyocr, cv2, fitz, pypdf, faiss, langchain, fastapi, sqlalchemy, alembic, app.main; print('IMPORTS_OK')"
 ```
 
-The defaults run the synthetic demo locally with SQLite and `LLM_PROVIDER=none`. To make the development login settings explicit, copy the example environment file from the project root:
-
-```powershell
-Copy-Item .env.example .env
-```
-
-The example sets `APP_ENV=development`, `ADMIN_USERNAME=hospital-admin`, and `ADMIN_PASSWORD=admin`. Keep `.env` local and do not commit it. If you change `DATABASE_URL` to a relative SQLite path, run commands from the project root so it resolves consistently.
+Optionally copy `.env.example` to `.env` if you want to configure PostgreSQL, OpenAI, or Ollama (`LLM_PROVIDER=none` runs locally in evidence-grounded mode by default). Note that if `.env` sets a relative SQLite path, run commands from the project root so `sqlite:///./backend/multi_cancer_dt.db` resolves consistently.
 
 ### Authentication and Patient Access
 
@@ -172,22 +162,23 @@ Pop-Location
 
 ### 4. Run Backend & Frontend Locally
 
-After the migration and data import finish, start the FastAPI backend in Terminal 1 from the project root:
+Start the FastAPI backend (Terminal 1):
 
 ```powershell
 $env:HF_HUB_DISABLE_XET = "1"
-$env:PYTHONPATH = (Join-Path (Get-Location) "backend")
-backend\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+Push-Location backend
+.\.venv\Scripts\uvicorn.exe app.main:app --host 127.0.0.1 --port 8000
+# Add --reload for hot-reload during development
 ```
 
-Keep that terminal running. In Terminal 2, from the project root, start the React + Vite frontend:
+Start the React + Vite frontend (Terminal 2):
 
 ```powershell
 Push-Location frontend
 npm run dev -- --host 127.0.0.1 --port 5173
 ```
 
-Open **http://127.0.0.1:5173/** and sign in with `hospital-admin` / `admin`. The first backend startup imports/verifies the bundled synthetic dataset and creates missing patient demo accounts. Each patient signs in with their ID as both username and initial password; the full ID list is in [Authentication and Patient Access](#authentication-and-patient-access). The frontend proxies `/api/*` requests to the backend at **http://127.0.0.1:8000**. API documentation is at **http://127.0.0.1:8000/docs**, and the health check is at **http://127.0.0.1:8000/api/health**.
+Open **http://127.0.0.1:5173/** in your browser (Vite proxies `/api/*` requests to `http://127.0.0.1:8000`). Swagger API docs are available at **http://127.0.0.1:8000/docs**, and health check is at **http://127.0.0.1:8000/api/health**.
 
 ### 5. Running Tests & Production Frontend Build
 
