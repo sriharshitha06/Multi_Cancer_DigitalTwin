@@ -24,7 +24,8 @@ import { StatusBadge } from '../components/StatusBadge';
 export const DashboardPage: React.FC<{
   onNavigate: (page: NavPageId) => void;
   onSelectPatient: (pid: string) => void;
-}> = ({ onNavigate, onSelectPatient }) => {
+  isAdmin: boolean;
+}> = ({ onNavigate, onSelectPatient, isAdmin }) => {
   const [summary, setSummary] = React.useState<any>(null);
   const [loading, setLoading] = React.useState(true);
   const [error, setError] = React.useState<string | null>(null);
@@ -54,18 +55,18 @@ export const DashboardPage: React.FC<{
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-2xl font-bold text-slate-900">Research Dashboard</h2>
+          <h2 className="text-2xl font-bold text-slate-900">{isAdmin ? 'Research Dashboard' : 'My Health Dashboard'}</h2>
           <p className="text-sm text-slate-600 mt-0.5">
-            Consolidated multi-cancer Digital Twin overview, report ingestion, monitoring, and model status.
+            {isAdmin ? 'Consolidated multi-cancer Digital Twin overview, report ingestion, monitoring, and model status.' : 'A private overview of your patient record, reports, and monitoring activity.'}
           </p>
         </div>
-        <button
+        {isAdmin && <button
           type="button"
           onClick={() => onNavigate('patients')}
           className="px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-medium hover:bg-slate-800"
         >
           View All Patients
-        </button>
+        </button>}
       </div>
 
       {/* KPI Cards */}

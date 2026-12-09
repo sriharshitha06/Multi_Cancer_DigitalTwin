@@ -8,12 +8,14 @@ interface ReportWorkflowProps {
   patientId: string;
   reports: MedicalReport[];
   onRefresh: () => Promise<void> | void;
+  isAdmin: boolean;
 }
 
 export const ReportWorkflowPanel: React.FC<ReportWorkflowProps> = ({
   patientId,
   reports,
   onRefresh,
+  isAdmin,
 }) => {
   const [selectedReportId, setSelectedReportId] = React.useState<number | null>(
     reports[0]?.report_id ?? null
@@ -23,6 +25,7 @@ export const ReportWorkflowPanel: React.FC<ReportWorkflowProps> = ({
     latest_extraction: ReportExtraction | null;
     preview_url: string;
   } | null>(null);
+  const [previewUrl, setPreviewUrl] = React.useState<string | null>(null);
   const [structuredJson, setStructuredJson] = React.useState<string>('');
   const [reviewer, setReviewer] = React.useState<string>('researcher');
   const [busy, setBusy] = React.useState<string | null>(null);
@@ -59,6 +62,28 @@ export const ReportWorkflowPanel: React.FC<ReportWorkflowProps> = ({
       loadDetail(selectedReportId);
     }
   }, [selectedReportId, loadDetail]);
+
+  React.useEffect(() => {
+    let objectUrl: string | null = null;
+    let cancelled = false;
+    setPreviewUrl(null);
+    if (selectedReportId !== null) {
+      api.getReportPreviewUrl(selectedReportId).then((url) => {
+        if (cancelled) {
+          URL.revokeObjectURL(url);
+          return;
+        }
+        objectUrl = url;
+        setPreviewUrl(url);
+      }).catch((err: any) => {
+        if (!cancelled) setFeedback({ type: 'err', msg: err.message });
+      });
+    }
+    return () => {
+      cancelled = true;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, [selectedReportId]);
 
   const handleUpload = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -137,7 +162,7 @@ export const ReportWorkflowPanel: React.FC<ReportWorkflowProps> = ({
   return (
     <div className="space-y-6">
       {/* Upload Form */}
-      <form
+      {isAdmin && <form
         onSubmit={handleUpload}
         className="bg-white border border-slate-200 rounded-xl p-4 flex flex-wrap items-end gap-4"
       >
@@ -182,7 +207,7 @@ export const ReportWorkflowPanel: React.FC<ReportWorkflowProps> = ({
           <FileUp className="w-4 h-4" />
           {busy === 'uploading' ? 'Uploading...' : 'Upload Report'}
         </button>
-      </form>
+      </form>}
 
       {feedback && (
         <div
@@ -250,7 +275,7 @@ export const ReportWorkflowPanel: React.FC<ReportWorkflowProps> = ({
                 </div>
                 <div className="flex items-center gap-2">
                   <a
-                    href={detail.preview_url}
+                    href={previewUrl || undefined}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-medium text-slate-700 hover:bg-slate-50"
@@ -258,7 +283,7 @@ export const ReportWorkflowPanel: React.FC<ReportWorkflowProps> = ({
                     <Eye className="w-3.5 h-3.5" />
                     Open Original
                   </a>
-                  <button
+                  {isAdmin && <button
                     type="button"
                     onClick={handleProcess}
                     disabled={busy !== null}
@@ -270,7 +295,7 @@ export const ReportWorkflowPanel: React.FC<ReportWorkflowProps> = ({
                       <Play className="w-3.5 h-3.5" />
                     )}
                     {busy === 'processing' ? 'Running EasyOCR + BioBERT...' : 'Run EasyOCR + BioBERT'}
-                  </button>
+                  </button>}
                 </div>
               </div>
 
@@ -281,7 +306,7 @@ export const ReportWorkflowPanel: React.FC<ReportWorkflowProps> = ({
                 </div>
                 <iframe
                   title={`Preview ${detail.report.file_name}`}
-                  src={detail.preview_url}
+                  src={previewUrl || undefined}
                   className="w-full h-80 bg-slate-100"
                 />
               </div>
@@ -355,15 +380,15 @@ export const ReportWorkflowPanel: React.FC<ReportWorkflowProps> = ({
                     <div className="text-xs font-semibold text-slate-600 mb-1">
                       Structured Clinical JSON (Review & Edit Before Approving)
                     </div>
-                    <textarea
+                    {isAdmin ? <textarea
                       value={structuredJson}
                       onChange={(e) => setStructuredJson(e.target.value)}
                       rows={8}
                       className="w-full font-mono text-xs p-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
-                    />
+                    /> : <pre className="w-full font-mono text-xs p-3 border border-slate-200 bg-slate-50 rounded-lg whitespace-pre-wrap">{structuredJson}</pre>}
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+                  {isAdmin && <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
                     <div className="flex items-center gap-2">
                       <label className="text-xs text-slate-600">Reviewer:</label>
                       <input
@@ -392,7 +417,7 @@ export const ReportWorkflowPanel: React.FC<ReportWorkflowProps> = ({
                         Approve & Update Digital Twin
                       </button>
                     </div>
-                  </div>
+                  </div>}
                 </div>
               ) : (
                 <div className="bg-slate-50 border border-dashed border-slate-300 rounded-xl p-6 text-center text-sm text-slate-600">

@@ -1,4 +1,5 @@
 import {
+  AuthSession,
   AnomalyAlert,
   ChatResponse,
   DigitalTwin,
@@ -8,7 +9,10 @@ import {
 } from '../types/api';
 
 async function request<T>(url: string, options?: RequestInit): Promise<T> {
-  const res = await fetch(url, options);
+  const headers = new Headers(options?.headers || {});
+  const token = localStorage.getItem('multi-cancer-access-token');
+  if (token) headers.set('Authorization', `Bearer ${token}`);
+  const res = await fetch(url, { ...options, headers });
   if (!res.ok) {
     let detail = `HTTP ${res.status}`;
     try {
@@ -26,6 +30,29 @@ async function request<T>(url: string, options?: RequestInit): Promise<T> {
 }
 
 export const api = {
+  login: (username: string, password: string) =>
+    request<AuthSession>('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password }),
+    }),
+  getSession: () => request<Omit<AuthSession, 'access_token'>>('/api/auth/me'),
+  listPatientAccounts: () => request<import('../types/api').PatientAccountStatus[]>('/api/auth/patient-accounts'),
+  setPatientAccount: (patientId: string, password: string, isActive = true) =>
+    request<import('../types/api').PatientAccountStatus>(`/api/auth/patient-accounts/${encodeURIComponent(patientId)}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password, is_active: isActive }),
+    }),
+  getReportPreviewUrl: async (reportId: number) => {
+    const headers = new Headers();
+    const token = localStorage.getItem('multi-cancer-access-token');
+    if (token) headers.set('Authorization', `Bearer ${token}`);
+    const response = await fetch(`/api/reports/${reportId}/file`, { headers });
+    if (!response.ok) throw new Error(`Unable to open report preview (HTTP ${response.status}).`);
+    return URL.createObjectURL(await response.blob());
+  },
+
   // Dashboard & System
   getDashboardSummary: () => request<any>('/api/dashboard/summary'),
   getSystemSettings: () => request<any>('/api/settings/system'),

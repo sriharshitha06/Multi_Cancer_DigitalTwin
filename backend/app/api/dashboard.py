@@ -5,6 +5,7 @@ from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
+from app.core.auth import Principal, get_current_user
 from app.database.session import get_db
 from app.ml.deepsurv import get_deepsurv_status
 from app.ml.xgboost_recurrence import get_xgboost_status
@@ -24,35 +25,46 @@ router = APIRouter(tags=["Dashboard & System"])
 
 
 @router.get("/api/dashboard/summary")
-def dashboard_summary_endpoint(db: Session = Depends(get_db)):
-    total_patients = db.query(Patient).count()
-    reports_uploaded = db.query(MedicalReport).count()
+def dashboard_summary_endpoint(
+    db: Session = Depends(get_db), principal: Principal = Depends(get_current_user)
+):
+    patient_id = None if principal.is_admin else principal.patient_id
+
+    def scoped(query, model):
+        return query if patient_id is None else query.filter(model.patient_id == patient_id)
+
+    total_patients = scoped(db.query(Patient), Patient).count()
+    reports_uploaded = scoped(db.query(MedicalReport), MedicalReport).count()
+    reports_processed = scoped(
+        db.query(MedicalReport), MedicalReport
+    )
     reports_processed = (
-        db.query(MedicalReport)
+        reports_processed
         .filter(MedicalReport.processing_status.in_(["processed", "approved"]))
         .count()
     )
     extractions_approved = (
-        db.query(ExtractedReportData)
+        scoped(db.query(ExtractedReportData), ExtractedReportData)
         .filter(ExtractedReportData.approval_status == "approved")
         .count()
     )
-    monitoring_records = db.query(WearableReading).count()
-    anomaly_alerts = db.query(AnomalyAlert).count()
+    monitoring_records = scoped(db.query(WearableReading), WearableReading).count()
+    anomaly_alerts = scoped(db.query(AnomalyAlert), AnomalyAlert).count()
 
+    dist_query = db.query(Patient.cancer_type, func.count(Patient.patient_id))
+    if patient_id is not None:
+        dist_query = dist_query.filter(Patient.patient_id == patient_id)
     dist_rows = (
-        db.query(Patient.cancer_type, func.count(Patient.patient_id))
+        dist_query
         .group_by(Patient.cancer_type)
         .all()
     )
     cancer_distribution = [{"cancer_type": c, "count": cnt} for c, cnt in dist_rows]
 
-    recent_reports = (
-        db.query(MedicalReport).order_by(MedicalReport.upload_date.desc()).limit(5).all()
-    )
-    recent_alerts = db.query(AnomalyAlert).order_by(AnomalyAlert.timestamp.desc()).limit(5).all()
+    recent_reports = scoped(db.query(MedicalReport), MedicalReport).order_by(MedicalReport.upload_date.desc()).limit(5).all()
+    recent_alerts = scoped(db.query(AnomalyAlert), AnomalyAlert).order_by(AnomalyAlert.timestamp.desc()).limit(5).all()
     recent_chats = (
-        db.query(ChatbotConversation)
+        scoped(db.query(ChatbotConversation), ChatbotConversation)
         .order_by(ChatbotConversation.created_at.desc())
         .limit(5)
         .all()
@@ -100,8 +112,8 @@ def dashboard_summary_endpoint(db: Session = Depends(get_db)):
             "extractions_approved": extractions_approved,
             "monitoring_records": monitoring_records,
             "anomaly_alerts": anomaly_alerts,
-            "treatment_events": db.query(TreatmentHistory).count(),
-            "followup_records": db.query(FollowUpRecord).count(),
+            "treatment_events": scoped(db.query(TreatmentHistory), TreatmentHistory).count(),
+            "followup_records": scoped(db.query(FollowUpRecord), FollowUpRecord).count(),
         },
         "cancer_distribution": cancer_distribution,
         "recent_activity": recent_activity[:10],

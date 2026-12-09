@@ -7,7 +7,8 @@ export const MedicalReportsPage: React.FC<{
   patients: PatientSummary[];
   selectedPatientId: string;
   onSelectPatient: (pid: string) => void;
-}> = ({ patients, selectedPatientId, onSelectPatient }) => {
+  isAdmin: boolean;
+}> = ({ patients, selectedPatientId, onSelectPatient, isAdmin }) => {
   const [reports, setReports] = React.useState<MedicalReport[]>([]);
   const [loading, setLoading] = React.useState(true);
 
@@ -35,7 +36,7 @@ export const MedicalReportsPage: React.FC<{
             Upload, preview PDFs, run EasyOCR + BioBERT extraction, and approve clinical entities into the Digital Twin.
           </p>
         </div>
-        <select
+        {isAdmin && <select
           value={selectedPatientId}
           onChange={(e) => onSelectPatient(e.target.value)}
           className="text-sm border border-slate-300 rounded-lg px-3 py-2 bg-white font-medium"
@@ -45,7 +46,7 @@ export const MedicalReportsPage: React.FC<{
               {p.patient_id} ({p.cancer_type})
             </option>
           ))}
-        </select>
+        </select>}
       </div>
 
       {loading ? (
@@ -55,6 +56,7 @@ export const MedicalReportsPage: React.FC<{
           patientId={selectedPatientId}
           reports={reports}
           onRefresh={load}
+          isAdmin={isAdmin}
         />
       )}
     </div>

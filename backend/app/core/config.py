@@ -2,8 +2,10 @@
 
 from functools import lru_cache
 from pathlib import Path
+import secrets
 from typing import List
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
@@ -22,6 +24,13 @@ class Settings(BaseSettings):
     APP_ENV: str = "development"
     DEBUG: bool = True
     LOG_LEVEL: str = "INFO"
+
+    # AUTH_SECRET_KEY should be set to a stable, high-entropy value in deployments.
+    # The generated default supports local development without a predictable key.
+    AUTH_SECRET_KEY: str = Field(default_factory=lambda: secrets.token_urlsafe(48))
+    ADMIN_USERNAME: str = "hospital-admin"
+    # Synthetic local-demo default only. Auth endpoints reject it outside development.
+    ADMIN_PASSWORD: str = "admin"
 
     DATABASE_URL: str = f"sqlite:///{(PROJECT_ROOT / 'backend' / 'multi_cancer_dt.db').as_posix()}"
 

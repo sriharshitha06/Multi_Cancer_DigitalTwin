@@ -5,6 +5,7 @@ from typing import List
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
+from app.core.auth import Principal, get_current_user
 from app.database.session import get_db
 from app.schemas.schemas import AnomalyAlertOut, WearableReadingIn, WearableReadingOut
 from app.services import monitoring_service
@@ -63,8 +64,13 @@ def get_patient_anomalies_endpoint(patient_id: str, db: Session = Depends(get_db
 
 
 @router.get("/api/anomalies", response_model=List[AnomalyAlertOut])
-def list_all_anomalies_endpoint(db: Session = Depends(get_db)):
-    return monitoring_service.list_all_anomalies(db)
+def list_all_anomalies_endpoint(
+    db: Session = Depends(get_db), principal: Principal = Depends(get_current_user)
+):
+    query = db.query(AnomalyAlert).order_by(AnomalyAlert.timestamp.desc())
+    if not principal.is_admin:
+        query = query.filter(AnomalyAlert.patient_id == principal.patient_id)
+    return query.all()
 
 
 @router.post("/api/anomalies/{alert_id}/acknowledge", response_model=AnomalyAlertOut)

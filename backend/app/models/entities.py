@@ -318,3 +318,18 @@ class KnowledgeDocument(Base):
     ingestion_status: Mapped[str] = mapped_column(String(64), default="pending", nullable=False)
     error_message: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     ingested_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class UserAccount(Base):
+    """Patient login credentials. Hospital staff use the configured shared admin login."""
+
+    __tablename__ = "user_accounts"
+
+    username: Mapped[str] = mapped_column(String(128), primary_key=True)
+    password_hash: Mapped[str] = mapped_column(String(512), nullable=False)
+    role: Mapped[str] = mapped_column(String(32), default="patient", nullable=False)
+    patient_id: Mapped[str] = mapped_column(
+        String(64), ForeignKey("patients.patient_id", ondelete="CASCADE"), nullable=False, unique=True
+    )
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
