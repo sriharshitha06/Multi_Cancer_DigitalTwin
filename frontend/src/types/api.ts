@@ -10,7 +10,21 @@ export type NavPageId =
   | 'monitoring'
   | 'anomalies'
   | 'chatbot'
-  | 'settings';
+  | 'settings'
+  | 'accounts';
+
+export interface AuthSession {
+  access_token: string;
+  role: 'admin' | 'patient';
+  username: string;
+  patient_id?: string | null;
+}
+
+export interface PatientAccountStatus {
+  patient_id: string;
+  username: string;
+  is_active: boolean;
+}
 
 export interface PatientSummary {
   patient_id: string;

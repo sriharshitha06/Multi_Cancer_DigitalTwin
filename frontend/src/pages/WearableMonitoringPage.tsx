@@ -20,7 +20,8 @@ export const WearableMonitoringPage: React.FC<{
   patients: PatientSummary[];
   selectedPatientId: string;
   onSelectPatient: (pid: string) => void;
-}> = ({ patients, selectedPatientId, onSelectPatient }) => {
+  isAdmin: boolean;
+}> = ({ patients, selectedPatientId, onSelectPatient, isAdmin }) => {
   const [data, setData] = React.useState<{
     sensor_adapter: Record<string, any>;
     future_edge_interface_fe03: Record<string, any>;
@@ -89,7 +90,7 @@ export const WearableMonitoringPage: React.FC<{
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <select
+          {isAdmin && <select
             value={selectedPatientId}
             onChange={(e) => onSelectPatient(e.target.value)}
             className="text-sm border border-slate-300 rounded-lg px-3 py-2 bg-white font-medium"
@@ -99,8 +100,8 @@ export const WearableMonitoringPage: React.FC<{
                 {p.patient_id} ({p.cancer_type})
               </option>
             ))}
-          </select>
-          <button
+          </select>}
+          {isAdmin && <button
             type="button"
             onClick={handleDetect}
             disabled={busy}
@@ -108,7 +109,7 @@ export const WearableMonitoringPage: React.FC<{
           >
             <AlertTriangle className="w-4 h-4" />
             Run Isolation Forest
-          </button>
+          </button>}
         </div>
       </div>
 
@@ -163,7 +164,7 @@ export const WearableMonitoringPage: React.FC<{
           </div>
 
           {/* Add Simulated Reading */}
-          <form
+          {isAdmin && <form
             onSubmit={handleAddReading}
             className="bg-white border border-slate-200 rounded-xl p-4 flex flex-wrap items-end gap-4"
           >
@@ -211,7 +212,7 @@ export const WearableMonitoringPage: React.FC<{
               <Plus className="w-3.5 h-3.5" />
               Append Simulated Reading
             </button>
-          </form>
+          </form>}
 
           {/* Historical Readings & Anomalies */}
           <div className="bg-white border border-slate-200 rounded-xl p-5">

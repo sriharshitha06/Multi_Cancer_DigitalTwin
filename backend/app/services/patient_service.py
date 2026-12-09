@@ -21,9 +21,12 @@ def list_patients(
     db: Session,
     search: Optional[str] = None,
     cancer_type: Optional[str] = None,
+    patient_id: Optional[str] = None,
 ) -> List[PatientSummaryOut]:
     """List patients with optional patient_id search and cancer_type filter."""
     query = db.query(Patient)
+    if patient_id:
+        query = query.filter(Patient.patient_id == patient_id)
     if search:
         term = f"%{search.strip()}%"
         query = query.filter(Patient.patient_id.ilike(term))

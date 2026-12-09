@@ -14,6 +14,7 @@ from app.models.entities import (
     ShapExplanation,
     SurvivalPrediction,
     TreatmentHistory,
+    UserAccount,
     WearableReading,
 )
 
@@ -32,4 +33,5 @@ __all__ = [
     "ShapExplanation",
     "ChatbotConversation",
     "KnowledgeDocument",
+    "UserAccount",
 ]

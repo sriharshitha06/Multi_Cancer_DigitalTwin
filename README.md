@@ -110,6 +110,19 @@ backend\.venv\Scripts\python.exe -c "import sys; sys.path.insert(0, 'backend'); 
 
 Optionally copy `.env.example` to `.env` if you want to configure PostgreSQL, OpenAI, or Ollama (`LLM_PROVIDER=none` runs locally in evidence-grounded mode by default). Note that if `.env` sets a relative SQLite path, run commands from the project root so `sqlite:///./backend/multi_cancer_dt.db` resolves consistently.
 
+### Authentication and Patient Access
+
+The application has one shared hospital staff/admin login and a separate login for each patient. For the synthetic local development dataset, the defaults are:
+
+- Hospital admin: username `hospital-admin`, password `admin`.
+- Patient accounts: username and initial password are the same patient ID. The bundled IDs are `SYN-BR-001`, `SYN-BR-002`, `SYN-LU-001`, `SYN-LU-002`, `SYN-OR-001`, `SYN-OR-002`, `SYN-CE-001`, `SYN-CE-002`, `SYN-CO-001`, and `SYN-CO-002`.
+
+These short demo credentials are allowed only with `APP_ENV=development`. Before deployment, set `APP_ENV=production`, a unique `ADMIN_PASSWORD` of at least 12 characters, and a stable high-entropy `AUTH_SECRET_KEY`. Patient passwords must also be at least 12 characters outside development. Do not use the demo credentials with real patient information.
+
+In development, sign in with `hospital-admin` / `admin`. Patient demo accounts are provisioned automatically after the bundled patient dataset loads. Open **Patient Logins** to change a patient's initial password. Patients can view only their own dashboard, twin, reports, and monitoring data. Staff admin accounts can view and manage all patient records. Passwords are stored as salted PBKDF2 hashes.
+
+This authentication layer is an application access control for the research prototype. Configure HTTPS, a stable secret, strong account lifecycle and recovery procedures, and review deployment security before using it with real patient information.
+
 ### 2. Database Migration & Initial Data Ingestion
 
 Apply Alembic database migrations:
