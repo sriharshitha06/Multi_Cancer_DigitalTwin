@@ -3,10 +3,11 @@
 from contextlib import asynccontextmanager
 import logging
 
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api import (
+    auth,
     cancer_management,
     chatbot,
     dashboard,
@@ -17,6 +18,7 @@ from app.api import (
     predictions,
     reports,
 )
+from app.core.auth import authorize_request, provision_development_patient_accounts
 from app.core.config import get_settings
 from app.core.logging_config import setup_logging
 from app.database.init_db import init_db
@@ -39,6 +41,12 @@ async def lifespan(_app: FastAPI):
     except Exception as exc:
         logger.exception("Startup dataset import encountered an error: %s", exc)
     finally:
+        try:
+            created_accounts = provision_development_patient_accounts(db)
+            if created_accounts:
+                logger.info("Created %s development patient login accounts.", created_accounts)
+        except Exception as exc:
+            logger.exception("Development patient account provisioning encountered an error: %s", exc)
         db.close()
     yield
 
@@ -52,6 +60,7 @@ app = FastAPI(
         "simulated wearable anomaly detection, DeepSurv, XGBoost, and SHAP."
     ),
     lifespan=lifespan,
+    dependencies=[Depends(authorize_request)],
 )
 
 app.add_middleware(
@@ -62,6 +71,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(auth.router)
 app.include_router(dashboard.router)
 app.include_router(patients.router)
 app.include_router(reports.router)

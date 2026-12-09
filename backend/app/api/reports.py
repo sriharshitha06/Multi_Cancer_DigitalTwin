@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, s
 from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
 
+from app.core.auth import Principal, get_current_user
 from app.database.session import get_db
 from app.models.entities import ExtractedReportData, MedicalReport
 from app.schemas.schemas import (
@@ -45,8 +46,13 @@ def list_patient_reports_endpoint(patient_id: str, db: Session = Depends(get_db)
 
 
 @router.get("/api/reports", response_model=List[MedicalReportOut])
-def list_all_reports_endpoint(db: Session = Depends(get_db)):
-    return db.query(MedicalReport).order_by(MedicalReport.upload_date.desc()).all()
+def list_all_reports_endpoint(
+    db: Session = Depends(get_db), principal: Principal = Depends(get_current_user)
+):
+    query = db.query(MedicalReport)
+    if not principal.is_admin:
+        query = query.filter(MedicalReport.patient_id == principal.patient_id)
+    return query.order_by(MedicalReport.upload_date.desc()).all()
 
 
 @router.get("/api/reports/{report_id}")

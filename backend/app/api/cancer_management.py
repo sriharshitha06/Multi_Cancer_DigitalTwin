@@ -5,6 +5,7 @@ from typing import Any, Dict, List
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
+from app.core.auth import Principal, get_current_user
 from app.database.session import get_db
 from app.models.entities import Patient
 
@@ -14,9 +15,14 @@ SUPPORTED_CATEGORIES = ["Breast", "Lung", "Oral", "Cervical", "Colon"]
 
 
 @router.get("")
-def get_cancer_management_overview(db: Session = Depends(get_db)):
+def get_cancer_management_overview(
+    db: Session = Depends(get_db), principal: Principal = Depends(get_current_user)
+):
     """Group patients by their stored cancer_type field."""
-    patients = db.query(Patient).order_by(Patient.patient_id.asc()).all()
+    query = db.query(Patient)
+    if not principal.is_admin:
+        query = query.filter(Patient.patient_id == principal.patient_id)
+    patients = query.order_by(Patient.patient_id.asc()).all()
     grouped: Dict[str, List[Dict[str, Any]]] = {cat: [] for cat in SUPPORTED_CATEGORIES}
     other: List[Dict[str, Any]] = []
 

@@ -9,6 +9,7 @@ import {
   FileText,
   FolderKanban,
   LayoutDashboard,
+  KeyRound,
   Menu,
   Search,
   Settings,
@@ -16,8 +17,9 @@ import {
   Sparkles,
   Users,
   X,
+  LogOut,
 } from 'lucide-react';
-import { NavPageId, PatientSummary } from '../types/api';
+import { AuthSession, NavPageId, PatientSummary } from '../types/api';
 
 interface LayoutProps {
   activePage: NavPageId;
@@ -27,12 +29,15 @@ interface LayoutProps {
   onSelectPatient: (patientId: string) => void;
   globalSearch: string;
   onGlobalSearchChange: (value: string) => void;
+  session: AuthSession;
+  onLogout: () => void;
   children: React.ReactNode;
 }
 
 const NAV_ITEMS: Array<{ id: NavPageId; label: string; icon: React.ComponentType<any> }> = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { id: 'patients', label: 'Patients', icon: Users },
+  { id: 'accounts', label: 'Patient Logins', icon: KeyRound },
   { id: 'digital-twins', label: 'Digital Twins', icon: Cpu },
   { id: 'reports', label: 'Medical Reports', icon: FileText },
   { id: 'knowledge', label: 'Cancer Knowledge Base', icon: BookOpen },
@@ -53,6 +58,8 @@ export const Layout: React.FC<LayoutProps> = ({
   onSelectPatient,
   globalSearch,
   onGlobalSearchChange,
+  session,
+  onLogout,
   children,
 }) => {
   const [mobileOpen, setMobileOpen] = React.useState(false);
@@ -93,7 +100,7 @@ export const Layout: React.FC<LayoutProps> = ({
         </div>
 
         <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-1">
-          {NAV_ITEMS.map((item) => {
+          {NAV_ITEMS.filter((item) => session.role === 'admin' || ['dashboard', 'digital-twins', 'reports', 'monitoring', 'chatbot', 'settings'].includes(item.id)).map((item) => {
             const Icon = item.icon;
             const isActive = activePage === item.id;
             return (
@@ -143,7 +150,7 @@ export const Layout: React.FC<LayoutProps> = ({
             </button>
             <div className="relative">
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
+              {session.role === 'admin' && <input
                 type="text"
                 value={globalSearch}
                 onChange={(e) => onGlobalSearchChange(e.target.value)}
@@ -152,15 +159,14 @@ export const Layout: React.FC<LayoutProps> = ({
                 }}
                 placeholder="Search Patient ID (e.g. SYN-BR-001)..."
                 className="pl-9 pr-3 py-1.5 w-60 sm:w-72 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
-              />
+              />}
             </div>
           </div>
 
           <div className="flex items-center gap-3">
-            <label className="text-xs font-medium text-slate-500 hidden sm:inline">
+            {session.role === 'admin' ? <><label className="text-xs font-medium text-slate-500 hidden sm:inline">
               Active Twin:
-            </label>
-            <select
+            </label><select
               value={selectedPatientId}
               onChange={(e) => onSelectPatient(e.target.value)}
               className="text-sm border border-slate-300 rounded-lg px-3 py-1.5 bg-white font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500"
@@ -170,13 +176,16 @@ export const Layout: React.FC<LayoutProps> = ({
                   {p.patient_id} — {p.cancer_type} ({p.age}{p.sex[0]})
                 </option>
               ))}
-            </select>
-            <button
+            </select><button
               type="button"
               onClick={() => onNavigate('digital-twins')}
               className="px-3 py-1.5 rounded-lg bg-teal-600 text-white text-sm font-medium hover:bg-teal-700 transition-colors"
             >
               Open Twin
+            </button></> : <span className="text-sm font-medium text-slate-700">My patient record: {session.patient_id}</span>}
+            <span className="text-xs rounded-full bg-slate-100 px-2.5 py-1 font-medium text-slate-600">{session.role === 'admin' ? 'Hospital admin' : 'Patient'}</span>
+            <button type="button" onClick={onLogout} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-50">
+              <LogOut className="w-4 h-4" /> Sign out
             </button>
           </div>
         </header>

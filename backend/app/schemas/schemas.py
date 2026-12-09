@@ -257,3 +257,27 @@ class ChatResponse(BaseModel):
     retrieved_sources: List[Dict[str, Any]]
     disclaimer: str
     created_at: datetime
+
+
+class LoginRequest(BaseModel):
+    username: str = Field(..., min_length=2, max_length=128)
+    password: str = Field(..., min_length=1, max_length=256)
+
+
+class LoginResponse(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
+    role: str
+    username: str
+    patient_id: Optional[str] = None
+
+
+class PatientAccountSetRequest(BaseModel):
+    password: str = Field(..., min_length=2, max_length=256)
+    is_active: bool = True
+
+
+class PatientAccountStatus(BaseModel):
+    patient_id: str
+    username: str
+    is_active: bool
